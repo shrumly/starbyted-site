@@ -163,7 +163,9 @@ document.addEventListener("DOMContentLoaded", () => {
         row.classList.toggle("best", k === best);
         row.querySelector("b").style.width = (cost[k] / max * 100) + "%";
         row.querySelector("output").textContent = "£" + cost[k].toFixed(2);
-        $(`[data-card=${k}]`).classList.toggle("best", k === best);
+        const c = $(`[data-card=${k}]`);
+        c.classList.toggle("best", k === best);
+        c.querySelector(".badge").textContent = k === best ? "Cheapest for you" : "Our pick";
       });
       const name = { monthly: "Monthly", annual: "Annual", oneTime: "One-time" }[best];
       $("#verdict").textContent = `${name} costs least for ${label}, at £${cost[best].toFixed(2)} in total. Annual is counted in full years.`;

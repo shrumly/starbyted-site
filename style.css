@@ -124,3 +124,10 @@ nav a[aria-current=page]{color:var(--text);text-decoration:underline;text-decora
 .bar.best b{background:linear-gradient(90deg in oklch,var(--press),var(--ring))}.bar.best{font-weight:750}.bar output{text-align:right;font-variant-numeric:tabular-nums}
 .faq details{margin-bottom:10px;padding:16px 20px}.faq summary{cursor:pointer;font-weight:650}.faq details p{margin-top:8px}
 @media(max-width:760px){.plans{grid-template-columns:1fr}}
+
+.plan button{padding:15px;font-size:1.05rem}
+.plan[data-card=annual] .badge{visibility:visible}
+.plan[data-card=annual]{box-shadow:0 0 50px -12px oklch(68.5% .169 237/.55)}
+@media(min-width:761px){.plan[data-card=annual]{margin-block:-14px;padding-block:22px}}
+.why .grid div{border-left:3px solid var(--pri);padding-left:14px}
+.close{text-align:center;margin-block:30px}.close .body{padding:36px 18px}.close p{margin:0 auto 20px}
