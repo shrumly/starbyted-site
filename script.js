@@ -1,13 +1,11 @@
 
 // Paste your Stripe Payment Links between the quotes.
-// Starbyted Pro (all apps) prices, e.g. "£9.99". Empty shows "Soon".
-const BUNDLE_PRICES = { monthly: "", annual: "", oneTime: "" };
-
 const STRIPE_LINKS = {
-  all_monthly: "", all_annual: "", all_oneTime: "",
-  monthly: "",   // £4.99/month, set the 7-day trial in Stripe
-  annual: "",    // £39.99/year
-  oneTime: ""    // £59.99 one-time
+  sniply_monthly: "", sniply_annual: "", sniply_oneTime: "",     // £4.99, £39.99, £59.99
+  trimble_monthly: "", trimble_annual: "", trimble_oneTime: "",  // £3.99, £31.99, £44.99
+  daystack_monthly: "", daystack_annual: "", daystack_oneTime: "", // £3.99, £31.99, £44.99
+  pass30: "",   // £9.99 one-off
+  lifetime: ""  // £99.99 one-off
 };
 
 let errorCount = 0;
@@ -151,22 +149,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  safe(() => $$("[data-period]").forEach(btn => btn.addEventListener("click", () => {
-    const k = btn.dataset.period;
-    const unit = { monthly: "a month", annual: "a year", oneTime: "once" }[k];
-    $$("[data-period]").forEach(x => x.setAttribute("aria-pressed", x === btn));
-    const one = {
-      monthly: ["£4.99", "Starts with a 7-day trial"],
-      annual: ["£39.99", "Save 33% compared with monthly"],
-      oneTime: ["£59.99", "Pay once, upfront"]
-    }[k];
-    $("#p1").textContent = one[0]; $("#u1").textContent = unit; $("#n1").textContent = one[1];
-    const all = BUNDLE_PRICES[k];
-    $("#p2").textContent = all || "Soon"; $("#u2").textContent = all ? unit : "";
-    $("#n2").textContent = all ? "All apps included" : "Price to be announced";
-    $("#b1").dataset.plan = k; $("#b2").dataset.plan = "all_" + k;
-    [$("#p1"), $("#p2")].forEach(p => { p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); });
-  })));
+  safe(() => {
+    let app = "sniply", period = "annual";
+    const show = () => {
+      const name = app[0].toUpperCase() + app.slice(1), sniply = app === "sniply";
+      const [price, unit, note] = {
+        monthly: [sniply ? "£4.99" : "£3.99", "a month", sniply ? "After a 7-day trial" : "Billed monthly"],
+        annual: [sniply ? "£39.99" : "£31.99", "a year", "Save 33% compared with monthly"],
+        oneTime: [sniply ? "£59.99" : "£44.99", "once", "Pay once, upfront"]
+      }[period];
+      $("#p1").textContent = price; $("#u1").textContent = unit; $("#n1").textContent = note;
+      $("#b1").dataset.plan = app + "_" + period;
+      $("#b1").textContent = "Get " + name + " Pro";
+      $$("[data-app]").forEach(x => x.setAttribute("aria-pressed", x.dataset.app === app));
+      $$("[data-period]").forEach(x => x.setAttribute("aria-pressed", x.dataset.period === period));
+      const p = $("#p1"); p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop");
+    };
+    $$("[data-app]").forEach(x => x.addEventListener("click", () => { app = x.dataset.app; show(); }));
+    $$("[data-period]").forEach(x => x.addEventListener("click", () => { period = x.dataset.period; show(); }));
+  });
 
   report();
 });

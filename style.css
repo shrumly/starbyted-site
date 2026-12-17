@@ -123,3 +123,6 @@ nav a[aria-current=page]{color:var(--text);text-decoration:underline;text-decora
 .plan>button{padding:16px;font-size:1.08rem}
 .faq details{margin-bottom:10px;padding:16px 20px}.faq summary{cursor:pointer;font-weight:650}.faq details p{margin-top:8px}
 @media(max-width:700px){.duo{grid-template-columns:1fr}}
+.pass{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:14px}.pass h2{font-size:1.3rem;margin-bottom:4px}.pass button{padding:14px 20px}
+.apps button{flex:1}.plan .toggle{display:flex}.plan .toggle button{flex:1;padding-inline:8px}
+@media(max-width:700px){.pass{flex-direction:column;align-items:stretch}}
