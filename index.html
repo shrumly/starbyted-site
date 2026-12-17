@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starbyted — Practical Desktop Utilities</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #5f7fff;
+      --border: #23293a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--text); }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: #c7d2fe;
+      background: rgba(95, 127, 255, 0.14);
+      border: 1px solid rgba(95, 127, 255, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 0.9rem; }
+    p { color: var(--muted); margin-bottom: 1rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.15rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #1a2030;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+    .card h2, .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .price { font-size: 1.35rem; font-weight: 700; color: var(--text); margin: 0.4rem 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Starbyted</div>
+      <nav>
+        <a href="#sniply">Sniply</a>
+        <a href="#pricing">Sniply Pro</a>
+        <a href="#support">Support</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="tag">UK Desktop Utility Software • Early Development</span>
+      <h1>Practical utility apps for your computer, starting with Sniply.</h1>
+      <p>
+        Starbyted is built by me and a friend with a straightforward goal: make clean, useful desktop tools.
+        I build with Claude AI—I know plenty of people are sceptical of vibe-coded software, so I focus on testing
+        and refining each tool properly rather than shipping half-baked features.
+      </p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://buymeacoffee.com/shrumly" target="_blank" rel="noopener">Back Early Progress</a>
+        <a class="btn" href="https://guns.lol/shrumly" target="_blank" rel="noopener">Links &amp; Socials</a>
+      </div>
+    </section>
+
+    <section id="sniply" class="card" style="margin-bottom: 2rem;">
+      <h2>Sniply (Flagship App)</h2>
+      <p>
+        Sniply is the first desktop utility under Starbyted, with Sniply Pro planned as the paid tier.
+        We're in early development right now—more feature details will be shared as the build progresses.
+      </p>
+    </section>
+
+    <section id="pricing">
+      <h2 style="margin-bottom: 0.85rem;">Sniply Pro Tiers</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Monthly</h3>
+          <div class="price">£4.99 / month</div>
+          <p>Includes a 7-day trial before monthly billing starts.</p>
+          <a class="btn" href="#STRIPE_MONTHLY_LINK">Checkout Link Ready</a>
+        </div>
+        <div class="card">
+          <h3>Annual</h3>
+          <div class="price">£39.99 / year</div>
+          <p>Yearly plan for ongoing Sniply Pro access.</p>
+          <a class="btn" href="#STRIPE_ANNUAL_LINK">Checkout Link Ready</a>
+        </div>
+        <div class="card">
+          <h3>One-Time</h3>
+          <div class="price">£59.99</div>
+          <p>Single upfront payment option for Sniply Pro.</p>
+          <a class="btn" href="#STRIPE_ONETIME_LINK">Checkout Link Ready</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="card" style="margin-bottom: 2rem;">
+      <h2>Early-Stage Support</h2>
+      <p>
+        Starting from scratch with zero upfront budget. Early contributions on Buy Me a Coffee help cover
+        domain registration, tooling, and development while we build toward launch.
+      </p>
+      <a class="btn primary" href="https://buymeacoffee.com/shrumly" target="_blank" rel="noopener">Buy Me a Coffee</a>
+    </section>
+
+    <footer>
+      <div>Starbyted • UK</div>
+      <div>
+        <a href="mailto:contact.sightie@gmail.com">contact.sightie@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
