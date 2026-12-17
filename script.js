@@ -147,5 +147,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  safe(() => {
+    const range = $("#months");
+    if (!range) return;
+    const update = () => {
+      const m = Number(range.value);
+      const cost = { monthly: m * 4.99, annual: Math.ceil(m / 12) * 39.99, oneTime: 59.99 };
+      const keys = Object.keys(cost);
+      const best = keys.reduce((a, b) => cost[b] < cost[a] ? b : a);
+      const max = Math.max(...Object.values(cost));
+      const label = m + (m === 1 ? " month" : " months");
+      $("#span").textContent = label;
+      keys.forEach(k => {
+        const row = $(`[data-row=${k}]`);
+        row.classList.toggle("best", k === best);
+        row.querySelector("b").style.width = (cost[k] / max * 100) + "%";
+        row.querySelector("output").textContent = "£" + cost[k].toFixed(2);
+        $(`[data-card=${k}]`).classList.toggle("best", k === best);
+      });
+      const name = { monthly: "Monthly", annual: "Annual", oneTime: "One-time" }[best];
+      $("#verdict").textContent = `${name} costs least for ${label}, at £${cost[best].toFixed(2)} in total. Annual is counted in full years.`;
+    };
+    range.addEventListener("input", update);
+    update();
+  });
+
   report();
 });
