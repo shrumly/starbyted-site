@@ -268,10 +268,12 @@
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface-2);
       box-shadow: var(--highlight-top), 0 18px 34px -18px oklch(0.03 0.01 264 / 0.9);
+      will-change: transform, opacity;
       transition:
         transform 0.45s var(--ease-spring),
         border-color 0.28s ease,
-        background-color 0.28s ease;
+        background-color 0.28s ease,
+        opacity 0.28s ease;
     }
 
     .stack-item:nth-child(1) {
@@ -339,6 +341,7 @@
 
     .text-swap-item {
       grid-area: 1 / 1;
+      will-change: transform, opacity;
       transition: transform 0.34s var(--ease-spring), opacity 0.25s ease;
     }
 
@@ -410,6 +413,7 @@
       opacity: 0;
       transform: translateX(-14px) scale(0.55);
       pointer-events: none;
+      will-change: transform, opacity;
       transition:
         transform 0.45s var(--ease-spring),
         opacity 0.28s ease;
@@ -582,6 +586,7 @@
       transform: translateY(-6px) scale(0.94);
       filter: blur(4px);
       pointer-events: none;
+      will-change: transform, opacity, filter;
       transition:
         opacity 0.24s var(--ease-out),
         transform 0.34s var(--ease-spring),
@@ -596,6 +601,7 @@
     }
 
     .learn-more-trigger .learn-arrow {
+      will-change: transform;
       transition: transform 0.3s var(--ease-spring);
     }
 
@@ -604,15 +610,21 @@
       transform: translateX(4px);
     }
 
+    /* Smooth accordion reveal using CSS grid-template-rows (avoids max-height jump/lag) */
     .learn-drawer {
-      max-height: 0;
+      display: grid;
+      grid-template-rows: 0fr;
       opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 0.38s var(--ease-smooth), opacity 0.28s ease, margin-top 0.32s ease;
+    }
+
+    .learn-drawer > div {
       overflow: hidden;
-      transition: max-height 0.42s var(--ease-smooth), opacity 0.32s ease, margin-top 0.32s ease;
     }
 
     .learn-drawer.is-open {
-      max-height: 220px;
+      grid-template-rows: 1fr;
       opacity: 1;
       margin-top: 0.75rem;
     }
@@ -668,61 +680,62 @@
       .tilt-card {
         transform: none !important;
       }
-    }
-  </style>
-</head>
-<body class="selection:bg-indigo-500/30 selection:text-white">
-  <!-- SVG Gooey Filter Definition for Gooey Plus Reveal -->
-  <svg class="sr-only" aria-hidden="true" width="0" height="0">
-    <defs>
-      <filter id="gooey-filter">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-        <feColorMatrix
-          in="blur"
-          mode="matrix"
-          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
-          result="goo"
-        />
-        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-      </filter>
-    </defs>
-  </svg>
+      <!-- Right Header Controls: Dev Stage Selector + Like Counter + Morphing Quick Menu -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Interactive Dev Stage / Focus Morph Dropdown -->
+        <div class="relative hidden sm:block">
+          <button
+            id="stageSelectorBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="stageSelectorMenu"
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-3.5 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors"
+          >
+            <span>Stage:</span>
+            <span id="currentStageLabel" class="text-[var(--ink-primary)] font-semibold">Early Build</span>
+            <svg id="stageChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="blur-swap-icon" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
 
-  <!-- OKLCH Ambient Backdrop & Multiply Blend Layer -->
-  <div class="oklch-ambient-backdrop" aria-hidden="true"></div>
-  <div class="multiply-grain-layer" aria-hidden="true"></div>
-
-  <!-- Main Page Container -->
-  <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-6 pb-24">
-    <!-- =====================================================================
-         TOP NAVIGATION & MORPHING DROPDOWN MENU
-         ===================================================================== -->
-    <header class="flex items-center justify-between gap-4 py-3 mb-10 sm:mb-14">
-      <a href="#" class="group inline-flex items-center gap-3 focus:outline-none">
-        <span
-          class="flex h-10 w-10 items-center justify-center rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-surface-2)] shadow-[var(--highlight-top)] transition-transform duration-300 group-hover:scale-105"
-        >
-          <!-- Matched icon weight: 1.75px stroke -->
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--accent-indigo)]" aria-hidden="true">
-            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
-            <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z" />
-          </svg>
-        </span>
-        <div>
-          <span class="block text-base font-semibold tracking-tight text-[var(--ink-primary)]">Starbyted</span>
-          <span class="block text-xs text-[var(--ink-muted)]">UK Desktop Utilities</span>
+          <div
+            id="stageSelectorMenu"
+            role="menu"
+            class="dropdown-panel absolute right-0 mt-2 w-64 rounded-[20px] border border-[var(--border-strong)] bg-[var(--bg-popover)] p-2 shadow-2xl z-40"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              data-stage-choice="Early Build"
+              data-stage-note="Stage: Early Build — £0 budget, building Sniply &amp; funding starbyted.com."
+              class="flex w-full items-center justify-between rounded-[12px] px-3 py-2 text-left text-xs text-[var(--ink-primary)] hover:bg-[var(--bg-surface-3)] transition-colors"
+            >
+              <span>Early Build</span>
+              <span class="text-[11px] text-[var(--accent-emerald)]">Active</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              data-stage-choice="Domain Setup"
+              data-stage-note="Stage: Domain Setup — Custom domain starbyted.com planned for GitHub Pages."
+              class="flex w-full items-center justify-between rounded-[12px] px-3 py-2 text-left text-xs text-[var(--ink-primary)] hover:bg-[var(--bg-surface-3)] transition-colors"
+            >
+              <span>Domain Setup</span>
+              <span class="text-[11px] text-[var(--ink-muted)]">Queued</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              data-stage-choice="Sniply Pro Prep"
+              data-stage-note="Stage: Sniply Pro Prep — Stripe GBP tiers configured; links wired when ready."
+              class="flex w-full items-center justify-between rounded-[12px] px-3 py-2 text-left text-xs text-[var(--ink-primary)] hover:bg-[var(--bg-surface-3)] transition-colors"
+            >
+              <span>Sniply Pro Prep</span>
+              <span class="text-[11px] text-[var(--accent-indigo)]">Planned</span>
+            </button>
+          </div>
         </div>
-      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm text-[var(--ink-secondary)]" aria-label="Primary">
-        <a href="#sniply" class="hover:text-[var(--ink-primary)] transition-colors">Sniply</a>
-        <a href="#pricing" class="hover:text-[var(--ink-primary)] transition-colors">Sniply Pro</a>
-        <a href="#funding" class="hover:text-[var(--ink-primary)] transition-colors">Funding</a>
-        <a href="#updates" class="hover:text-[var(--ink-primary)] transition-colors">Updates</a>
-      </nav>
-
-      <!-- Right Header Controls: Like Counter + Morphing Quick Menu -->
-      <div class="flex items-center gap-2.5">
         <button
           id="likeButton"
           type="button"
@@ -820,7 +833,7 @@
           </h1>
 
           <p class="text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)] max-w-xl">
-            Sight and a friend are building <strong class="text-[var(--ink-primary)] font-semibold">Starbyted</strong> from the UK—starting with our flagship tool <strong class="text-[var(--ink-primary)] font-semibold">Sniply</strong> and a planned <strong class="text-[var(--ink-primary)] font-semibold">Sniply Pro</strong> tier. Built with Claude AI, tested thoroughly, with zero hype and a £0 starting budget.
+            Sight and a friend are building <strong class="text-[var(--ink-primary)] font-semibold">Starbyted</strong> from the UK—starting with our flagship tool <strong class="text-[var(--ink-primary)] font-semibold">Sniply</strong> and a planned <strong class="text-[var(--ink-primary)] font-semibold">Sniply Pro</strong> tier. In early development with a £0 starting budget, built with Claude AI and careful testing to avoid low-effort vibe-coded pitfalls.
           </p>
 
           <!-- Primary CTAs + Gooey Plus Reveal Cluster -->
@@ -1004,15 +1017,15 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="concentric-inner p-3.5">
-                <div class="text-xs font-semibold text-[var(--ink-primary)]">Sniply (Core)</div>
+                <div class="text-xs font-semibold text-[var(--ink-primary)]">Sniply (Early Stage)</div>
                 <p class="mt-1 text-xs text-[var(--ink-secondary)]">
-                  Practical computer utility designed around speed and low friction—details rolling out as core milestones lock in.
+                  Practical computer utility in active early development—specific feature details will be shared as they are tested and ready.
                 </p>
               </div>
               <div class="concentric-inner p-3.5">
-                <div class="text-xs font-semibold text-[var(--ink-primary)]">Sniply Pro (Paid Tier)</div>
+                <div class="text-xs font-semibold text-[var(--ink-primary)]">Sniply Pro (Planned Tier)</div>
                 <p class="mt-1 text-xs text-[var(--ink-secondary)]">
-                  Flexible monthly, annual, and one-time options with device-bound licensing planned as the app matures.
+                  Paid tier options (£4.99/mo after a 7-day trial, £39.99/yr, and £59.99 one-time) structured ahead of full rollout.
                 </p>
               </div>
             </div>
@@ -1026,7 +1039,7 @@
                 aria-controls="learnMoreDrawer"
                 class="learn-more-trigger inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-indigo)] hover:text-white transition-colors"
               >
-                <span>Learn more about our testing &amp; licensing approach</span>
+                <span>Learn more about our testing &amp; funding plan</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="learn-arrow" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
@@ -1034,8 +1047,10 @@
               </button>
 
               <div id="learnMoreDrawer" class="learn-drawer">
-                <div class="concentric-inner p-3.5 text-xs text-[var(--ink-secondary)] leading-relaxed">
-                  Every feature goes through hands-on desktop runs and bug triage rather than blind copy-paste. As Sniply Pro rolls out, checkout tiers are already set up in Stripe, with single-use device-locked activation and re-install revocation planned on the backend.
+                <div>
+                  <div class="concentric-inner p-3.5 text-xs text-[var(--ink-secondary)] leading-relaxed">
+                    We use Claude AI to speed up drafting and iteration while taking time to test and refine so tools feel dependable rather than rushed. Early support via Buy Me a Coffee goes toward registering starbyted.com, tooling, and development.
+                  </div>
                 </div>
               </div>
             </div>
@@ -1080,13 +1095,13 @@
 
             <article class="stack-item flex flex-col justify-between">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-emerald)]">Phase 03 • Release</span>
-                <span class="text-xs text-[var(--ink-muted)]">Stripe + Auth</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-emerald)]">Phase 03 • Planned</span>
+                <span class="text-xs text-[var(--ink-muted)]">Stripe Tiers</span>
               </div>
               <div>
-                <h3 class="text-base font-semibold text-[var(--ink-primary)]">Sniply Pro Launch</h3>
+                <h3 class="text-base font-semibold text-[var(--ink-primary)]">Sniply Pro Rollout</h3>
                 <p class="mt-1 text-xs text-[var(--ink-secondary)]">
-                  Connect active Stripe checkout tiers to Sniply Pro with device-locked keys and clean license lifecycle handling.
+                  Wire live Stripe Payment Links for Sniply Pro once the core utility and paid tier details are ready for release.
                 </p>
               </div>
               <div class="text-[11px] text-[var(--ink-muted)]">Status: In preparation</div>
@@ -1399,23 +1414,46 @@
   </div>
 
   <!-- =========================================================================
-       INTERACTIVE BEHAVIOUR & STRIPE LINK CONFIGURATION
+       INTERACTIVE BEHAVIOUR, STRIPE LINK CONFIG & SELF-VERIFICATION GUARD
        ========================================================================= -->
   <script>
     (function () {
+      // Prevent accidental double-initialisation if script is re-evaluated
+      if (window.__STARBYTED_APP_INITIALIZED__) return;
+      window.__STARBYTED_APP_INITIALIZED__ = true;
+
+      // Clean registry for timers and observers so everything cleans up cleanly on pagehide
+      const activeTimers = new Set();
+      function scheduleTimeout(fn, ms) {
+        const id = window.setTimeout(() => {
+          activeTimers.delete(id);
+          fn();
+        }, ms);
+        activeTimers.add(id);
+        return id;
+      }
+
       // Replace these placeholder URLs with your active Stripe Payment Links when ready
       const STRIPE_LINKS = {
-        monthly: '#stripe-link-monthly',
-        annual: '#stripe-link-annual',
-        onetime: '#stripe-link-onetime',
+        monthly: 'REPLACE_WITH_STRIPE_MONTHLY_PAYMENT_LINK',
+        annual: 'REPLACE_WITH_STRIPE_ANNUAL_PAYMENT_LINK',
+        onetime: 'REPLACE_WITH_STRIPE_ONETIME_PAYMENT_LINK',
       };
 
-      // Wire configured Stripe links onto pricing buttons
+      function isConfiguredStripeUrl(url) {
+        return typeof url === 'string' && /^https:\/\/buy\.stripe\.com\/|^https:\/\/checkout\.stripe\.com\//.test(url.trim());
+      }
+
+      // Wire configured Stripe links onto pricing buttons with placeholder guard
       document.querySelectorAll('[data-stripe-slot]').forEach((anchor) => {
+        if (anchor.dataset.stripeBound === 'true') return;
+        anchor.dataset.stripeBound = 'true';
+
         const key = anchor.getAttribute('data-stripe-slot');
-        const configuredUrl = STRIPE_LINKS[key];
-        if (configuredUrl && !configuredUrl.startsWith('#stripe-link-')) {
-          anchor.setAttribute('href', configuredUrl);
+        const configuredUrl = key ? STRIPE_LINKS[key] : '';
+
+        if (isConfiguredStripeUrl(configuredUrl)) {
+          anchor.setAttribute('href', configuredUrl.trim());
           anchor.setAttribute('target', '_blank');
           anchor.setAttribute('rel', 'noopener noreferrer');
           anchor.textContent =
@@ -1425,9 +1463,10 @@
               ? 'Get Annual (£39.99/yr)'
               : 'Buy One-Time (£59.99)';
         } else {
+          anchor.setAttribute('href', '#pricing');
           anchor.addEventListener('click', (event) => {
             event.preventDefault();
-            showToast('Add your Stripe Payment Link URL in STRIPE_LINKS inside index.html.');
+            showToast('Placeholder link active: paste your live Stripe Payment Link into STRIPE_LINKS.');
           });
         }
       });
@@ -1436,43 +1475,53 @@
       const toastBanner = document.getElementById('toastBanner');
       const toastMessage = document.getElementById('toastMessage');
       const toastCloseBtn = document.getElementById('toastCloseBtn');
-      let toastTimer = null;
+      let toastTimerId = null;
 
       function showToast(message, duration = 3400) {
         if (!toastBanner || !toastMessage) return;
-        toastMessage.textContent = message;
+        toastMessage.textContent = String(message || '');
         toastBanner.classList.add('is-visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
+        if (toastTimerId !== null) {
+          clearTimeout(toastTimerId);
+          activeTimers.delete(toastTimerId);
+        }
+        toastTimerId = scheduleTimeout(() => {
           toastBanner.classList.remove('is-visible');
+          toastTimerId = null;
         }, duration);
       }
 
       toastCloseBtn?.addEventListener('click', () => {
-        clearTimeout(toastTimer);
-        toastBanner.classList.remove('is-visible');
+        if (toastTimerId !== null) {
+          clearTimeout(toastTimerId);
+          activeTimers.delete(toastTimerId);
+          toastTimerId = null;
+        }
+        toastBanner?.classList.remove('is-visible');
       });
 
-      // Clipboard helper with fallback for sandboxed/iframe contexts
-      function copyTextFallback(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-          return navigator.clipboard.writeText(text).catch(() => execCopy(text));
-        }
-        return Promise.resolve(execCopy(text));
+      // Clipboard helper with fallback for restricted/iframe contexts
+      function copyTextSafe(text) {
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(() => execCopyFallback(text));
+          }
+        } catch (_) {}
+        return Promise.resolve(execCopyFallback(text));
       }
 
-      function execCopy(text) {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.left = '-9999px';
-        document.body.appendChild(temp);
-        temp.select();
+      function execCopyFallback(text) {
         try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
           document.execCommand('copy');
+          document.body.removeChild(temp);
         } catch (_) {}
-        document.body.removeChild(temp);
       }
 
       // Text state swap helper
@@ -1480,10 +1529,14 @@
         if (!defaultEl || !activeEl) return;
         defaultEl.classList.add('is-hidden');
         activeEl.classList.remove('is-hidden');
-        clearTimeout(activeEl._swapTimer);
-        activeEl._swapTimer = setTimeout(() => {
+        if (activeEl._swapTimerId) {
+          clearTimeout(activeEl._swapTimerId);
+          activeTimers.delete(activeEl._swapTimerId);
+        }
+        activeEl._swapTimerId = scheduleTimeout(() => {
           activeEl.classList.add('is-hidden');
           defaultEl.classList.remove('is-hidden');
+          activeEl._swapTimerId = null;
         }, duration);
       }
 
@@ -1507,22 +1560,43 @@
 
       document.querySelectorAll('.reveal-line').forEach((el) => revealObserver.observe(el));
 
-      // Interactive 3D Tilt on featured showcase card
+      // rAF-throttled 3D Tilt on featured showcase card (pointer: fine only + motion-safe)
       const tiltCard = document.getElementById('tiltShowcaseCard');
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-      if (tiltCard && !prefersReducedMotion) {
-        tiltCard.addEventListener('pointermove', (e) => {
-          const rect = tiltCard.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width - 0.5;
-          const py = (e.clientY - rect.top) / rect.height - 0.5;
-          const rotateY = px * 12;
-          const rotateX = -py * 12;
+      if (tiltCard && !prefersReducedMotion && hasFinePointer) {
+        let tiltRafId = null;
+        let pendingTilt = null;
+
+        function applyTiltFrame() {
+          tiltRafId = null;
+          if (!pendingTilt || !tiltCard) return;
+          const { rotateX, rotateY } = pendingTilt;
           tiltCard.classList.add('is-tilting');
           tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        }
+
+        tiltCard.addEventListener('pointermove', (e) => {
+          const rect = tiltCard.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          const px = Math.min(Math.max((e.clientX - rect.left) / rect.width - 0.5, -0.5), 0.5);
+          const py = Math.min(Math.max((e.clientY - rect.top) / rect.height - 0.5, -0.5), 0.5);
+          pendingTilt = {
+            rotateY: px * 11,
+            rotateX: -py * 11,
+          };
+          if (tiltRafId === null) {
+            tiltRafId = requestAnimationFrame(applyTiltFrame);
+          }
         });
 
         tiltCard.addEventListener('pointerleave', () => {
+          if (tiltRafId !== null) {
+            cancelAnimationFrame(tiltRafId);
+            tiltRafId = null;
+          }
+          pendingTilt = null;
           tiltCard.classList.remove('is-tilting');
           tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
         });
@@ -1534,64 +1608,106 @@
       const gooeyCopyBtn = document.getElementById('gooeyCopyBtn');
 
       gooeyPlusBtn?.addEventListener('click', () => {
-        const isOpen = gooeyCluster?.classList.toggle('is-open');
-        gooeyPlusBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
+        const isOpen = Boolean(gooeyCluster?.classList.toggle('is-open'));
+        gooeyPlusBtn.setAttribute('aria-expanded', String(isOpen));
       });
 
       gooeyCopyBtn?.addEventListener('click', () => {
-        copyTextFallback('contact.sightie@gmail.com').then(() => {
+        copyTextSafe('contact.sightie@gmail.com').then(() => {
           showToast('Copied contact.sightie@gmail.com');
         });
       });
 
-      // Dropdown menu morph + blurred icon swap on chevron
+      // Morphing dropdown controller (handles both Stage Selector & Quick Menu cleanly)
+      function createMorphDropdown(btnEl, panelEl, chevronEl, onSelectItem) {
+        if (!btnEl || !panelEl) return null;
+
+        function setOpen(open) {
+          btnEl.setAttribute('aria-expanded', String(open));
+          panelEl.classList.toggle('is-open', open);
+          if (chevronEl) {
+            chevronEl.classList.add('is-blending');
+            scheduleTimeout(() => {
+              chevronEl.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+              chevronEl.classList.remove('is-blending');
+            }, 130);
+          }
+        }
+
+        btnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = btnEl.getAttribute('aria-expanded') === 'true';
+          // Close sibling dropdowns before toggling
+          document.querySelectorAll('[data-dropdown-close]').forEach((fn) => {
+            if (fn !== setOpen) fn(false);
+          });
+          setOpen(!isOpen);
+        });
+
+        if (typeof onSelectItem === 'function') {
+          panelEl.addEventListener('click', (e) => {
+            const target = e.target.closest('[role="menuitem"]');
+            if (target) onSelectItem(target, setOpen);
+          });
+        }
+
+        btnEl.dataset.dropdownBound = 'true';
+        window.__STARBYTED_DROPDOWN_CLOSERS__ = window.__STARBYTED_DROPDOWN_CLOSERS__ || [];
+        window.__STARBYTED_DROPDOWN_CLOSERS__.push(setOpen);
+        btnEl.setAttribute('data-dropdown-close', '1');
+        return setOpen;
+      }
+
       const menuToggleBtn = document.getElementById('menuToggleBtn');
       const quickMenuDropdown = document.getElementById('quickMenuDropdown');
       const menuChevron = document.getElementById('menuChevron');
       const copyEmailMenuBtn = document.getElementById('copyEmailMenuBtn');
 
-      function setMenuOpen(open) {
-        if (!quickMenuDropdown || !menuToggleBtn) return;
-        menuToggleBtn.setAttribute('aria-expanded', String(open));
-        quickMenuDropdown.classList.toggle('is-open', open);
+      const setQuickMenuOpen = createMorphDropdown(menuToggleBtn, quickMenuDropdown, menuChevron);
 
-        if (menuChevron) {
-          menuChevron.classList.add('is-blending');
-          setTimeout(() => {
-            menuChevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
-            menuChevron.classList.remove('is-blending');
-          }, 140);
+      copyEmailMenuBtn?.addEventListener('click', () => {
+        copyTextSafe('contact.sightie@gmail.com').then(() => {
+          setQuickMenuOpen?.(false);
+          showToast('Copied contact.sightie@gmail.com');
+        });
+      });
+
+      const stageSelectorBtn = document.getElementById('stageSelectorBtn');
+      const stageSelectorMenu = document.getElementById('stageSelectorMenu');
+      const stageChevron = document.getElementById('stageChevron');
+      const currentStageLabel = document.getElementById('currentStageLabel');
+
+      createMorphDropdown(stageSelectorBtn, stageSelectorMenu, stageChevron, (item, closeFn) => {
+        const chosenStage = item.getAttribute('data-stage-choice');
+        const note = item.getAttribute('data-stage-note');
+        if (chosenStage && currentStageLabel) {
+          currentStageLabel.textContent = chosenStage;
+          currentStageLabel.classList.remove('num-pop');
+          void currentStageLabel.offsetWidth;
+          currentStageLabel.classList.add('num-pop');
         }
-      }
-
-      menuToggleBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const currentlyOpen = menuToggleBtn.getAttribute('aria-expanded') === 'true';
-        setMenuOpen(!currentlyOpen);
+        closeFn(false);
+        if (note) showToast(note, 3800);
       });
 
       document.addEventListener('click', (e) => {
-        if (
-          quickMenuDropdown &&
-          menuToggleBtn &&
-          !quickMenuDropdown.contains(e.target) &&
-          !menuToggleBtn.contains(e.target)
-        ) {
-          setMenuOpen(false);
-        }
+        const closers = window.__STARBYTED_DROPDOWN_CLOSERS__ || [];
+        closers.forEach((closeFn) => {
+          if (
+            !quickMenuDropdown?.contains(e.target) &&
+            !menuToggleBtn?.contains(e.target) &&
+            !stageSelectorMenu?.contains(e.target) &&
+            !stageSelectorBtn?.contains(e.target)
+          ) {
+            closeFn(false);
+          }
+        });
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          setMenuOpen(false);
+          (window.__STARBYTED_DROPDOWN_CLOSERS__ || []).forEach((closeFn) => closeFn(false));
         }
-      });
-
-      copyEmailMenuBtn?.addEventListener('click', () => {
-        copyTextFallback('contact.sightie@gmail.com').then(() => {
-          setMenuOpen(false);
-          showToast('Copied contact.sightie@gmail.com');
-        });
       });
 
       // Direct email copy button with text state swap
@@ -1600,7 +1716,7 @@
       const emailCopiedText = document.getElementById('emailCopiedText');
 
       copyDirectEmailBtn?.addEventListener('click', () => {
-        copyTextFallback('contact.sightie@gmail.com').then(() => {
+        copyTextSafe('contact.sightie@gmail.com').then(() => {
           swapTextStates(emailDefaultText, emailCopiedText, 1800);
           showToast('Copied contact.sightie@gmail.com');
         });
@@ -1628,7 +1744,7 @@
         showToast(liked ? 'Thanks for backing Starbyted!' : 'Removed appreciation');
       });
 
-      // Learn more hover/click expandable drawer
+      // Learn more expandable drawer
       const learnMoreBtn = document.getElementById('learnMoreBtn');
       const learnMoreDrawer = document.getElementById('learnMoreDrawer');
 
@@ -1643,21 +1759,21 @@
       const buildLiveContent = document.getElementById('buildLiveContent');
       const replaySkeletonBtn = document.getElementById('replaySkeletonBtn');
 
-      function runSkeletonReveal(delayMs = 650) {
+      function runSkeletonReveal(delayMs = 550) {
         if (!buildSkeleton || !buildLiveContent) return;
         buildLiveContent.classList.remove('is-ready');
         buildSkeleton.classList.remove('hidden');
 
-        setTimeout(() => {
+        scheduleTimeout(() => {
           buildSkeleton.classList.add('hidden');
           buildLiveContent.classList.add('is-ready');
         }, delayMs);
       }
 
-      runSkeletonReveal(650);
+      runSkeletonReveal(550);
 
       replaySkeletonBtn?.addEventListener('click', () => {
-        runSkeletonReveal(600);
+        runSkeletonReveal(550);
         showToast('Replayed build status skeleton');
       });
 
@@ -1767,7 +1883,7 @@
         }
 
         if (formFeedback) {
-          formFeedback.textContent = 'Saved in your browser for Starbyted notes.';
+          formFeedback.textContent = 'Saved locally in this browser for Starbyted notes.';
           formFeedback.style.color = 'var(--accent-emerald)';
         }
 
@@ -1785,8 +1901,34 @@
           successConfirmation.classList.add('is-confirmed');
         }
 
-        showToast('Saved update preference');
+        showToast('Saved update note in browser');
       });
+
+      // Clean teardown on page unload/hide to prevent lingering timers or observers
+      window.addEventListener('pagehide', () => {
+        activeTimers.forEach((id) => clearTimeout(id));
+        activeTimers.clear();
+        revealObserver.disconnect();
+      });
+
+      // Inline self-verification / bug-guard check
+      (function runSelfVerification() {
+        const requiredIds = [
+          'heroTitle',
+          'tiltShowcaseCard',
+          'buildSkeleton',
+          'buildLiveContent',
+          'learnMoreBtn',
+          'learnMoreDrawer',
+          'notifyForm',
+          'emailInput',
+          'toastBanner',
+        ];
+        const missing = requiredIds.filter((id) => !document.getElementById(id));
+        if (missing.length > 0 && typeof console !== 'undefined' && typeof console.warn === 'function') {
+          console.warn('[Starbyted Bug-Guard] Missing expected DOM elements:', missing);
+        }
+      })();
     })();
   </script>
 </body>
