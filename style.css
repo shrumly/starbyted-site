@@ -111,23 +111,15 @@ main{flex:1}
 h1.page{font-size:clamp(2rem,6vw,3.2rem);max-width:none;margin-bottom:12px}
 nav a[aria-current=page]{color:var(--text);text-decoration:underline;text-decoration-color:var(--pri);text-decoration-thickness:2px}
 
-.phead{text-align:center;padding-bottom:20px}.phead p{margin:auto}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.plan h2{font-size:1.1rem}.plan .price{font-size:3rem;display:inline-block}
-.plan ul{list-style:none;padding:16px 0 0;border-top:1px solid var(--line);margin-top:16px}
-.plan li{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;color:var(--muted)}.plan li .ic{color:var(--pri);margin-top:4px}
-.badge{visibility:hidden;width:max-content;font-size:.8rem;font-weight:700;background:var(--press);color:#fff;border-radius:99px;padding:3px 11px;margin-bottom:10px}
-.plan.best{border:2px solid var(--pri);background:linear-gradient(170deg in oklch,var(--tint),var(--panel) 70%)}.plan.best .badge{visibility:visible}
-.calc input{width:100%;accent-color:var(--pri);margin:6px 0 20px;height:28px}
-.bar{display:grid;grid-template-columns:80px 1fr 76px;gap:12px;align-items:center;margin-bottom:10px}
-.bar i{height:14px;background:var(--inner);border-radius:9px;overflow:hidden}.bar b{display:block;height:100%;background:var(--muted);border-radius:9px;transition:width .25s}
-.bar.best b{background:linear-gradient(90deg in oklch,var(--press),var(--ring))}.bar.best{font-weight:750}.bar output{text-align:right;font-variant-numeric:tabular-nums}
+.phead{text-align:center;padding-bottom:30px}.phead h1,.phead p{margin-inline:auto}.phead .toggle{margin-top:24px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.plan{display:flex;flex-direction:column}.plan .body{flex:1}.plan h2{font-size:1.5rem}
+.plan.all{border:2px solid var(--pri);background:linear-gradient(165deg in oklch,var(--tint),var(--panel) 75%);box-shadow:0 0 60px -15px oklch(68.5% .169 237/.6)}
+.badge{width:max-content;font-size:.8rem;font-weight:700;background:var(--press);color:#fff;border-radius:99px;padding:3px 11px;margin-bottom:10px}
+.apps{display:flex;flex-wrap:wrap;gap:8px}.apps [aria-pressed=true]{border-color:var(--pri);background:var(--tint)}.apps button:disabled{opacity:.6;cursor:default;transform:none}.apps .logo{width:22px;height:22px}
+.plan .price{font-size:3.4rem;display:inline-block}.note{color:var(--pri);font-weight:650;min-height:1.6em}
+.plan ul{list-style:none;padding:16px 0 0;border-top:1px solid var(--line);margin-top:14px}
+.plan li{display:flex;gap:10px;margin-bottom:8px}.plan li .ic{color:var(--pri);margin-top:4px}
+.plan>button{padding:16px;font-size:1.08rem}
 .faq details{margin-bottom:10px;padding:16px 20px}.faq summary{cursor:pointer;font-weight:650}.faq details p{margin-top:8px}
-@media(max-width:760px){.plans{grid-template-columns:1fr}}
-
-.plan button{padding:15px;font-size:1.05rem}
-.plan[data-card=annual] .badge{visibility:visible}
-.plan[data-card=annual]{box-shadow:0 0 50px -12px oklch(68.5% .169 237/.55)}
-@media(min-width:761px){.plan[data-card=annual]{margin-block:-14px;padding-block:22px}}
-.why .grid div{border-left:3px solid var(--pri);padding-left:14px}
-.close{text-align:center;margin-block:30px}.close .body{padding:36px 18px}.close p{margin:0 auto 20px}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}

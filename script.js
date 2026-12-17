@@ -1,6 +1,10 @@
 
 // Paste your Stripe Payment Links between the quotes.
+// Starbyted Pro (all apps) prices, e.g. "£9.99". Empty shows "Soon".
+const BUNDLE_PRICES = { monthly: "", annual: "", oneTime: "" };
+
 const STRIPE_LINKS = {
+  all_monthly: "", all_annual: "", all_oneTime: "",
   monthly: "",   // £4.99/month, set the 7-day trial in Stripe
   annual: "",    // £39.99/year
   oneTime: ""    // £59.99 one-time
@@ -147,32 +151,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  safe(() => {
-    const range = $("#months");
-    if (!range) return;
-    const update = () => {
-      const m = Number(range.value);
-      const cost = { monthly: m * 4.99, annual: Math.ceil(m / 12) * 39.99, oneTime: 59.99 };
-      const keys = Object.keys(cost);
-      const best = keys.reduce((a, b) => cost[b] < cost[a] ? b : a);
-      const max = Math.max(...Object.values(cost));
-      const label = m + (m === 1 ? " month" : " months");
-      $("#span").textContent = label;
-      keys.forEach(k => {
-        const row = $(`[data-row=${k}]`);
-        row.classList.toggle("best", k === best);
-        row.querySelector("b").style.width = (cost[k] / max * 100) + "%";
-        row.querySelector("output").textContent = "£" + cost[k].toFixed(2);
-        const c = $(`[data-card=${k}]`);
-        c.classList.toggle("best", k === best);
-        c.querySelector(".badge").textContent = k === best ? "Cheapest for you" : "Our pick";
-      });
-      const name = { monthly: "Monthly", annual: "Annual", oneTime: "One-time" }[best];
-      $("#verdict").textContent = `${name} costs least for ${label}, at £${cost[best].toFixed(2)} in total. Annual is counted in full years.`;
-    };
-    range.addEventListener("input", update);
-    update();
-  });
+  safe(() => $$("[data-period]").forEach(btn => btn.addEventListener("click", () => {
+    const k = btn.dataset.period;
+    const unit = { monthly: "a month", annual: "a year", oneTime: "once" }[k];
+    $$("[data-period]").forEach(x => x.setAttribute("aria-pressed", x === btn));
+    const one = {
+      monthly: ["£4.99", "Starts with a 7-day trial"],
+      annual: ["£39.99", "Save 33% compared with monthly"],
+      oneTime: ["£59.99", "Pay once, upfront"]
+    }[k];
+    $("#p1").textContent = one[0]; $("#u1").textContent = unit; $("#n1").textContent = one[1];
+    const all = BUNDLE_PRICES[k];
+    $("#p2").textContent = all || "Soon"; $("#u2").textContent = all ? unit : "";
+    $("#n2").textContent = all ? "All apps included" : "Price to be announced";
+    $("#b1").dataset.plan = k; $("#b2").dataset.plan = "all_" + k;
+    [$("#p1"), $("#p2")].forEach(p => { p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); });
+  })));
 
   report();
 });

@@ -19,37 +19,39 @@
 </header>
 <main id="top">
 <section class="phead">
-  <h1 class="page">Get Sniply Pro your way</h1>
-  <p class="muted">Save 33% with annual, pay once and be done, or try it for 7 days first. Sales aren’t open yet; these are the planned prices.</p>
-</section>
-<div class="plans">
-<article class="card tier plan" data-card="monthly"><div class="body"><p class="badge" aria-hidden="true">Cheapest for you</p><h2>Monthly</h2><p><span class="price">£4.99</span> <span class="muted">a month</span></p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>7-day trial first</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Billed every month</li></ul></div><button type="button"  data-plan="monthly">Try it for 7 days</button></article>
-<article class="card tier plan" data-card="annual"><div class="body"><p class="badge" aria-hidden="true">Cheapest for you</p><h2>Annual</h2><p><span class="price">£39.99</span> <span class="muted">a year</span></p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Save 33% compared with monthly</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>About 77p a week</li></ul></div><button type="button"  class="primary" data-plan="annual">Get annual and save 33%</button></article>
-<article class="card tier plan" data-card="oneTime"><div class="body"><p class="badge" aria-hidden="true">Cheapest for you</p><h2>One-time</h2><p><span class="price">£59.99</span> <span class="muted">once</span></p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Pay once, upfront</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No monthly or yearly bill</li></ul></div><button type="button"  data-plan="oneTime">Pay once</button></article>
-</div>
-<section class="why">
-  <h2>Why back Sniply Pro?</h2>
-  <div class="grid">
-    <div><h3>Tested before it ships</h3><p class="muted">We’d rather release it working than rush it out broken.</p></div>
-    <div><h3>Made by two people</h3><p class="muted">Send us a note and it reaches the people building it.</p></div>
-    <div><h3>You help it grow</h3><p class="muted">We started with £0, so early customers make a real difference.</p></div>
+  <h1 class="page">Go Pro. One app, or all of them.</h1>
+  <p class="muted">Pick the app you want, or get Starbyted Pro for every app we make. Sales aren’t open yet.</p>
+  <div class="toggle" role="group" aria-label="How to pay">
+    <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
+    <button type="button" data-period="annual" aria-pressed="true">Annual</button>
+    <button type="button" data-period="oneTime" aria-pressed="false">One-time</button>
   </div>
 </section>
-<section>
-  <h2>How long will you use it?</h2>
-  <div class="card calc"><div class="body">
-    <label for="months">Time using Sniply Pro: <strong id="span">12 months</strong></label>
-    <input type="range" id="months" min="1" max="48" value="12">
-    <div class="bar" data-row="monthly"><span>Monthly</span><i><b></b></i><output></output></div><div class="bar" data-row="annual"><span>Annual</span><i><b></b></i><output></output></div><div class="bar" data-row="oneTime"><span>One-time</span><i><b></b></i><output></output></div>
-    <p class="muted" id="verdict" aria-live="polite"></p>
-  </div></div>
+<div class="duo">
+  <article class="card plan"><div class="body">
+    <h2>One app</h2>
+    <div class="apps" role="group" aria-label="Choose an app">
+      <button type="button" aria-pressed="true"><i class="logo" aria-hidden="true"></i>Sniply</button>
+      <button type="button" disabled>More apps coming</button>
+    </div>
+    <p><span class="price" id="p1">£39.99</span> <span class="muted" id="u1">a year</span></p>
+    <p class="note" id="n1">Save 33% compared with monthly</p>
+    <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Pro for Sniply</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Just the app you need</li></ul>
+  </div><button type="button" id="b1" data-plan="annual">Get Sniply Pro</button></article>
+  <article class="card plan all"><div class="body">
+    <p class="badge">Every app</p>
+    <h2>Starbyted Pro</h2>
+    <p><span class="price" id="p2">Soon</span> <span class="muted" id="u2"></span></p>
+    <p class="note" id="n2">Price to be announced</p>
+    <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Pro for Sniply</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Pro for every other Starbyted app</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>One plan instead of one per app</li></ul>
+  </div><button type="button" class="primary" id="b2" data-plan="all_annual">Get every app</button></article>
+</div>
+<section class="faq"><h2>Questions</h2>
+  <details class="card"><summary>Can I buy today?</summary><p class="muted">Not yet. Our apps are still in development.</p></details>
+  <details class="card"><summary>What’s the difference between the two?</summary><p class="muted">A single app plan gives you Pro for that app. Starbyted Pro gives you Pro for all of them.</p></details>
+  <details class="card"><summary>Is there a trial?</summary><p class="muted">Sniply Pro monthly is planned with a 7-day trial before billing starts.</p></details>
+  <details class="card"><summary>I have another question.</summary><p class="muted">Email <a href="mailto:contact.sightie@gmail.com">contact.sightie@gmail.com</a>.</p></details>
 </section>
-<section class="faq"><h2>Questions</h2><details class="card"><summary>Can I buy Sniply Pro today?</summary><p class="muted">Not yet. It’s still in development, and these are the planned prices.</p></details><details class="card"><summary>How does the trial work?</summary><p class="muted">The monthly plan starts with a 7-day trial. Billing at £4.99 a month begins after that.</p></details><details class="card"><summary>Which plan should I pick?</summary><p class="muted">Going by price alone: monthly for up to 8 months, annual for 9 to 12, and one-time for longer than a year.</p></details><details class="card"><summary>I have another question.</summary><p class="muted">Email us at <a href="mailto:contact.sightie@gmail.com">contact.sightie@gmail.com</a>.</p></details></section>
-<section class="card close"><div class="body">
-  <h2>Want a say in what Sniply becomes?</h2>
-  <p class="muted">It’s still early. Tell us what would make it worth paying for.</p>
-  <a class="btn primary" href="feedback.html">Send us your idea</a>
-</div></section>
 </main>
 <footer>
   <div class="foot">
